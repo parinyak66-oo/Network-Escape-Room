@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Network Escape Room: รหัสเครือข่ายที่หายไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060a;--panel:#10131c;--card:#171b27;--ink:#f2f5ff;--mute:#97a0b8;--line:#2a3042;--cy:#3df0ff;--pk:#ff5fb8;--ye:#ffd23f;--ok:#4dff9d;--bad:#ff5c6c;--ac:var(--cy);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.65 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(36rem 24rem at 100% 0,rgba(255,95,184,.16),transparent),radial-gradient(36rem 26rem at 0 100%,rgba(61,240,255,.14),transparent),radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff5,transparent);background-size:auto,auto,190px 190px,130px 130px,250px 250px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{font-family:'Chakra Petch',Sarabun,sans-serif;line-height:1.3;margin:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font:700 15px 'Chakra Petch',sans-serif;color:var(--cy);text-shadow:0 0 12px var(--cy)}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:2px 12px;font-size:14px;margin-left:6px}
+.pill b{color:var(--ye)}
+.card{background:linear-gradient(160deg,var(--card),var(--panel));border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:22px;padding:22px;box-shadow:0 20px 50px #0009}
+.in{animation:rise .45s ease-out}
+.c{text-align:center}
+h1{font-size:clamp(28px,8vw,42px);background:linear-gradient(90deg,var(--cy),var(--pk),var(--ye));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub,.tag{color:var(--mute)}.tag{font-size:14px}
+.duo{display:flex;justify-content:center;align-items:flex-end;gap:28px}
+.ch{animation:float 2.6s ease-in-out infinite;flex:none}
+.villain{animation-delay:-1.2s}
+.talk{display:flex;gap:12px;align-items:center;margin:8px 0 14px}
+.bub{position:relative;flex:1;background:#222839;border-radius:16px;padding:10px 14px;font-size:15px}
+.bub::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#222839}
+label{display:block;font-weight:600;margin:12px 0 4px;text-align:left}
+input{width:100%;font:inherit;color:var(--ink);background:#090b12;border:2px solid var(--line);border-radius:12px;padding:10px 14px;outline:none}
+input:focus{border-color:var(--cy)}
+input.err{border-color:var(--bad);animation:shake .4s}
+.btn{font:700 17px 'Chakra Petch',sans-serif;background:linear-gradient(90deg,var(--cy),#7aa8ff);color:#04101a;border:0;border-radius:14px;padding:11px 24px;cursor:pointer;margin-top:16px;box-shadow:0 5px 0 #1b6f86}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1b6f86}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;margin:0}
+button:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.map{display:grid;gap:12px}
+.mn{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px}
+.mn .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#090b12}
+.mn h3{font-size:18px}.mn small{color:var(--mute);font-size:14px}
+.mn.lk{opacity:.45}
+.mn.op{cursor:pointer;border-color:var(--ac);box-shadow:0 0 22px -4px var(--ac)}
+.mn.dn{border-color:#2c6b4c}
+.cd{margin-left:auto;font:700 16px 'Chakra Petch',sans-serif;color:var(--ye)}
+.prog{display:flex;gap:6px;margin-bottom:10px}
+.prog i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--ac);box-shadow:0 0 8px var(--ac)}.prog i.cur{background:var(--ye)}
+.q{font:500 clamp(18px,4.6vw,21px)/1.55 'Chakra Petch',Sarabun,sans-serif;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{font:600 17px 'Chakra Petch',sans-serif;text-align:left;color:var(--ink);background:#090b12;border:2px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;transition:transform .15s}
+.opt small{display:block;font:400 13px Sarabun,sans-serif;color:var(--mute)}
+.opt:hover:not(:disabled){border-color:var(--ac);transform:translateX(5px)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:#0d2b1f;animation:pop .4s}
+.opt.bad{border-color:var(--bad);background:#2d1118;animation:shake .4s}
+.opt.off{opacity:.2;pointer-events:none;text-decoration:line-through}
+.fb{margin-top:14px;border-radius:16px;padding:12px 14px;animation:rise .3s}
+.fb.g{background:#0d2b1f;border:1px solid var(--ok)}
+.fb.r{background:#2d1118;border:1px solid var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px}
+.row .btn{margin:0}
+.slots,.pool{display:grid;gap:8px;margin:10px 0}
+.sl{display:flex;gap:10px;align-items:center;min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px 10px}
+.sl .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 14px 'Chakra Petch',sans-serif}
+.cardx{flex:1;text-align:left;font:inherit;color:var(--ink);background:#090b12;border:2px solid var(--ac);border-radius:10px;padding:8px 12px;cursor:pointer}
+.pool .cardx{border-color:var(--line)}
+.sl.ok{border:2px solid var(--ok)}.sl.ok .cardx{border-color:var(--ok)}
+.sl.bad{border-color:var(--bad);animation:shake .4s}
+.code{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.code span{width:44px;height:56px;border-radius:12px;background:#090b12;border:2px solid var(--ye);color:var(--ye);display:grid;place-items:center;font:700 26px 'Chakra Petch',sans-serif;box-shadow:0 0 14px #ffd23f55;animation:flip .6s both}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{font:700 18px 'Chakra Petch',sans-serif;border:2px dashed var(--ye);color:var(--ye);border-radius:10px;padding:2px 14px}
+.big{font:700 70px/1.1 'Chakra Petch',sans-serif;color:var(--ye);text-shadow:0 0 24px #ffd23f88}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}td,th{padding:6px 4px;border-bottom:1px solid var(--line)}
+.cf{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf{display:none}}
+/* ธีมใหม่: Cyber neon */
+:root{--bg:#0b0724;--panel:#17103d;--card:#221857;--line:#43357f;--mute:#b4addc}
+body::before{background:radial-gradient(40rem 28rem at 90% 0,#ff4fd845,transparent),radial-gradient(40rem 28rem at 0 60%,#22d3ee33,transparent),linear-gradient(#8b7cff1f 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,#8b7cff1f 1px,transparent 1px) 0 0/36px 36px,var(--bg)}
+.card{background:linear-gradient(160deg,#261b62ee,#140e38ee);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 40px -14px var(--ac),0 20px 50px #0008}
+input,.opt,.cardx,.code span{background:#100a2e}
+.btn:not(.ghost){background:linear-gradient(90deg,#3df0ff,#b78bff,#ff7ac8);box-shadow:0 5px 0 #53308f}
+.map{position:relative}
+.map::before{content:"";position:absolute;left:40px;top:20px;bottom:20px;border-left:3px dashed var(--line)}
+.mn{position:relative;background:linear-gradient(100deg,#251a60,#150f3a)}
+.tm{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.tm i{display:block;height:100%;width:100%;background:var(--ac);transition:width 1s linear}
+.tm+.tag{margin:4px 0 8px;text-align:right}
+/* ธีมขาว */
+:root{--bg:#fff;--panel:#f6f5ff;--card:#fff;--ink:#1d1945;--mute:#5d5880;--line:#dcd8f2;--cy:#0369a1;--ye:#a15c00;--ok:#15803d;--bad:#dc2626;color-scheme:light}
+body::before{background:radial-gradient(40rem 28rem at 100% 0,#ff7ac822,transparent),radial-gradient(40rem 28rem at 0 100%,#22d3ee22,transparent),#fff}
+.card{background:#fff;box-shadow:0 14px 40px #3b2f8a1f}
+.brand{text-shadow:none}
+h1{background-image:linear-gradient(90deg,#0369a1,#7c3aed,#be185d)}
+input,.opt,.cardx,.code span{background:#fff}
+.bub{background:#efedfc}.bub::before{border-right-color:#efedfc}
+.mn{background:#fff;box-shadow:0 6px 18px #3b2f8a14}
+.fb.g,.opt.ok{background:#e9f9ef}.fb.r,.opt.bad{background:#fdecec}
+.big{text-shadow:none}.code span,.prog i.on{box-shadow:none}
+/* ธีมขาว */
+:root{--bg:#fff;--panel:#fff;--card:#fff;--ink:#1e1b3a;--mute:#5b5878;--line:#dcd9ee;--cy:#0369a1;--ye:#b45309;--ok:#15803d;--bad:#dc2626;color-scheme:light}
+body::before{background:radial-gradient(40rem 28rem at 100% 0,#fbcfe855,transparent),radial-gradient(40rem 28rem at 0 80%,#bae6fd66,transparent),#fff}
+.card,.mn{background:#fff;box-shadow:0 12px 32px -12px #4c1d9533}
+input,.opt,.cardx,.code span,.mn .ic{background:#f7f6fd}
+.bub{background:#f1effb}.bub::before{border-right-color:#f1effb}
+.fb.g,.opt.ok{background:#e8f9ee}.fb.r,.opt.bad{background:#fdecec}
+h1{background-image:linear-gradient(90deg,#0369a1,#7c3aed,#db2777)}
+.brand{text-shadow:none}.big{text-shadow:none}.code span{box-shadow:0 4px 12px #b4530933}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:22px}
+.hud b{font:700 48px 'Chakra Petch',sans-serif}.hud b.hot{color:var(--bad);animation:pop 1s infinite}
+.locks{display:flex;justify-content:center;gap:18px;font-size:40px;margin:8px 0}.locks .open{animation:pop .5s}
+.keys{grid-template-columns:repeat(3,1fr)}.keys .opt{text-align:center}
+.wires{display:grid;gap:12px}.wires button{font:700 18px 'Chakra Petch',sans-serif;color:#fff;border:0;border-radius:99px;padding:14px;cursor:pointer}
+.jolt{animation:shake .4s}
+.hpb{height:18px;border-radius:99px;background:#eceaf6;overflow:hidden}
+.hpb i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#db2777);transition:width .5s}
+.card.rage{background:#fff1f2;border-color:#dc2626}.rage .hpb i{background:#dc2626}
+.ult{animation:pop .6s 2}
+.keys{grid-template-columns:1fr 1fr}
+</style>
+</head>
+<body>
+<main><div class="bar"><div class="brand">⚡ NETWORK ESCAPE ROOM</div><div id="st"></div></div><div id="app"></div></main>
+<script>
+const app=document.getElementById('app'),st=document.getElementById('st');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ตัวการ์ตูน: น้องเน็ต (หุ่นยนต์) และ เจ้าบั๊ก (ตัวป่วน) */
+function bot(mood='happy',s=90){
+const eye=mood==='sad'?'<path d="M36 50l12 5M84 50l-12 5" stroke="#3df0ff" stroke-width="5" stroke-linecap="round"/>':mood==='win'?'<path d="M36 55q6-10 12 0M72 55q6-10 12 0" stroke="#3df0ff" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="43" cy="52" r="7" fill="#3df0ff"/><circle cx="77" cy="52" r="7" fill="#3df0ff"/>';
+const mouth=mood==='sad'?'M48 72q12-9 24 0':mood==='think'?'M50 69h20':'M46 66q14 14 28 0';
+return `<svg class="ch" width="${s}" height="${s*1.15}" viewBox="0 0 120 138" role="img" aria-label="น้องเน็ต"><path d="M60 22V9" stroke="#aab4d4" stroke-width="4"/><circle cx="60" cy="8" r="7" fill="#ff5fb8"/><rect x="8" y="42" width="12" height="28" rx="6" fill="#7aa8ff"/><rect x="100" y="42" width="12" height="28" rx="6" fill="#7aa8ff"/><rect x="18" y="22" width="84" height="70" rx="28" fill="#e8edff"/><rect x="28" y="34" width="64" height="47" rx="18" fill="#0b1020"/>${eye}<path d="${mouth}" stroke="#3df0ff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="34" y="94" width="52" height="34" rx="14" fill="#7aa8ff"/><circle cx="60" cy="110" r="8" fill="#ffd23f"/><rect x="39" y="125" width="15" height="11" rx="5" fill="#e8edff"/><rect x="66" y="125" width="15" height="11" rx="5" fill="#e8edff"/></svg>`}
+function bug(mood='evil',s=80){
+return `<svg class="ch villain" width="${s}" height="${s}" viewBox="0 0 120 120" role="img" aria-label="เจ้าบั๊ก"><path d="M38 28L24 6M82 28L96 6" stroke="#b266ff" stroke-width="7" stroke-linecap="round"/><path d="M20 62L4 54M20 82L5 90M100 62l16-8M100 82l15 8" stroke="#b266ff" stroke-width="6" stroke-linecap="round"/><ellipse cx="60" cy="68" rx="43" ry="42" fill="#8b3dff"/><circle cx="44" cy="58" r="13" fill="#fff"/><circle cx="76" cy="58" r="13" fill="#fff"/><circle cx="46" cy="60" r="6" fill="#111"/><circle cx="74" cy="60" r="6" fill="#111"/>${mood==='cry'?'<path d="M28 42l28-8M92 42l-28-8" stroke="#2a0b55" stroke-width="6"/><path d="M44 94q16-16 32 0" stroke="#2a0b55" stroke-width="5" fill="none"/><path d="M34 72q-8 14 0 14t0-14" fill="#3df0ff"/>':'<path d="M28 34l28 10M92 34l-28 10" stroke="#2a0b55" stroke-width="6"/><path d="M40 82q20 22 40 0z" fill="#2a0b55"/><path d="M50 83l5 7 5-6 5 6 5-7" fill="#fff"/>'}</svg>`}
+const talk=(who,text,id='talk')=>`<div class="talk" id="${id}">${who}<div class="bub">${text}</div></div>`;
+function party(){for(let i=0;i<34;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=['#3df0ff','#ff5fb8','#ffd23f','#4dff9d'][i%4];e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}}
+
+const FULL={HTTP:'Hypertext Transfer Protocol',HTTPS:'Hypertext Transfer Protocol Secure',FTP:'File Transfer Protocol',DNS:'Domain Name System',DHCP:'Dynamic Host Configuration Protocol',IETF:'Internet Engineering Task Force',IEEE:'Institute of Electrical and Electronics Engineers',ISO:'International Organization for Standardization',IEC:'International Electrotechnical Commission'};
+const P=['HTTP','HTTPS','FTP','DNS','DHCP'];
+const M=[
+{t:'นักสืบโปรโตคอล',ic:'🕵️',ac:'#0284c7',d:'วิเคราะห์อาการจากสถานการณ์จริง',code:'HTTPS',type:'mc',pt:5,say:'ด่านนี้ไม่บอกตรง ๆ นะ อ่านอาการให้ดีก่อนตอบ!',q:[
+{q:'แอปแชตที่ตั้งค่าด้วย IP Address ยังส่งข้อความได้ แต่ทุกเว็บที่พิมพ์เป็นชื่อกลับเปิดไม่ขึ้น ควรตรวจสอบอะไรก่อน?',a:'DNS',o:P,e:'เครือข่ายยังใช้ได้ แต่แปลงชื่อโดเมนเป็น IP ไม่ได้'},
+{q:'โน้ตบุ๊กต่อ Wi-Fi ได้ แต่ได้ IP เป็น 169.254.18.7 และออกอินเทอร์เน็ตไม่ได้ ระบบใดน่าจะมีปัญหา?',a:'DHCP',o:P,e:'เลข 169.254.x.x คือ IP ที่เครื่องตั้งเองเมื่อไม่ได้รับคำตอบจาก DHCP Server'},
+{q:'หน้าล็อกอินของเกมปลอมส่งรหัสผ่านแบบไม่เข้ารหัส คนใน Wi-Fi เดียวกันจึงดักอ่านได้ หน้าเว็บนี้ใช้โปรโตคอลใด?',a:'HTTP',o:P,e:'HTTP ไม่เข้ารหัสข้อมูล'},
+{q:'ผู้ดูแลเว็บต้องการส่งไฟล์หลายร้อยไฟล์ขึ้นเซิร์ฟเวอร์ พร้อมเปลี่ยนชื่อและลบไฟล์เก่า โปรโตคอลใดออกแบบมาเพื่องานนี้?',a:'FTP',o:P,e:'FTP ใช้รับส่งและจัดการไฟล์บนเซิร์ฟเวอร์'},
+{q:'ร้านค้าออนไลน์ต้องการให้เบราว์เซอร์ตรวจใบรับรองของเว็บ และเข้ารหัสเลขบัตรระหว่างทาง ต้องใช้โปรโตคอลใด?',a:'HTTPS',o:P,e:'HTTPS ใช้ TLS เพื่อเข้ารหัสและตรวจใบรับรอง'},
+{q:'ครูตั้ง IP เองทีละเครื่องจนเลขซ้ำกันบ่อย ควรเปิดใช้บริการใดเพื่อให้แจกเลขอัตโนมัติ?',a:'DHCP',o:P,e:'DHCP แจก IP โดยจัดการไม่ให้ซ้ำกันในช่วงที่กำหนด'},
+{q:'เว็บโรงเรียนย้ายเซิร์ฟเวอร์ไป IP ใหม่ แต่บางเครื่องยังวิ่งไป IP เก่าเมื่อพิมพ์ชื่อเว็บ ปัญหาเกี่ยวกับอะไรมากที่สุด?',a:'DNS',o:P,e:'เครื่องหรือ Resolver อาจยังจำ (cache) คำตอบ DNS เดิมอยู่'},
+{q:'เปิดมือถือ ต่อ Wi-Fi แล้วเข้าเว็บธนาคารครั้งแรก โปรโตคอลทำงานตามลำดับใด?',a:'DHCP → DNS → HTTPS',o:['DHCP → DNS → HTTPS','DNS → DHCP → HTTPS','DHCP → HTTPS → DNS','DNS → HTTPS → DHCP'],e:'ได้ IP ก่อน (DHCP) แล้วหา IP ของเว็บ (DNS) จึงคุยกันอย่างปลอดภัย (HTTPS)'}]},
+{t:'ช่างกู้เครือข่าย',ic:'🛠️',ac:'#db2777',d:'เรียงขั้นตอนการทำงานให้ถูกต้อง',code:'DHCP',type:'ord',pt:10,say:'ฉันสลับขั้นตอนไว้หมดแล้ว ฮ่า ๆ ลองเรียงคืนสิ!',q:[
+{s:'มือถือต่อ Wi-Fi แล้วแต่ยังไม่ได้ IP Address จงเรียงขั้นตอนที่ DHCP ใช้แจก IP Address',c:['Discover: อุปกรณ์ค้นหา DHCP Server','Offer: DHCP Server เสนอหมายเลข IP Address','Request: อุปกรณ์ร้องขอใช้ IP Address ที่ได้รับ','Acknowledge: DHCP Server ยืนยันการกำหนด IP'],x:['Release: อุปกรณ์แจ้งคืน IP Address']},
+{s:'จงเรียงขั้นตอนการทำงานของ DNS เมื่อเปิด www.google.com',c:['ผู้ใช้พิมพ์ชื่อเว็บไซต์ในเว็บเบราว์เซอร์','คอมพิวเตอร์ส่งคำขอไปยัง DNS Resolver','ระบบ DNS ค้นหา IP Address ที่ตรงกับชื่อเว็บ','DNS ส่ง IP Address กลับมายังคอมพิวเตอร์','เบราว์เซอร์นำ IP Address ไปติดต่อเว็บเซิร์ฟเวอร์'],x:['DNS ส่งหน้าเว็บทั้งหน้ามาให้เบราว์เซอร์']},
+{s:'จงเรียงขั้นตอนการเชื่อมต่อแบบ HTTPS',c:['ผู้ใช้เปิดเว็บไซต์ที่ใช้ HTTPS','เบราว์เซอร์และเซิร์ฟเวอร์สร้างการเชื่อมต่อที่ปลอดภัย','ระบบตรวจสอบใบรับรองดิจิทัลของเว็บไซต์','ทั้งสองฝ่ายใช้การเข้ารหัสเพื่อรับส่งข้อมูล','เบราว์เซอร์แสดงข้อมูลเว็บไซต์ให้ผู้ใช้เห็น'],x:['ส่งรหัสผ่านแบบข้อความธรรมดาก่อนเข้ารหัส']}]},
+{t:'สภามาตรฐาน',ic:'🏛️',ac:'#b45309',d:'องค์กรใดรับผิดชอบมาตรฐานใด',code:'IEEE',type:'mc',pt:5,say:'ชื่อย่อคล้ายกันแบบนี้ สับสนแน่นอน!',q:[
+{q:'นักพัฒนาอยากอ่านเอกสาร RFC ที่กำหนดการทำงานของ TCP/IP ควรไปหาองค์กรใด?',a:'IETF',o:['IETF','IEEE','ISO','IEC'],e:'IETF เผยแพร่มาตรฐานอินเทอร์เน็ตเป็นเอกสาร RFC'},
+{q:'เราเตอร์รุ่นใหม่ระบุว่ารองรับ Wi-Fi 7 (802.11be) มาตรฐานนี้มาจากองค์กรใด?',a:'IEEE',o:['IETF','IEEE','ISO','IEC'],e:'ตระกูล 802.11 (Wi-Fi) เป็นมาตรฐานของ IEEE'},
+{q:'แบบจำลอง OSI 7 ชั้นที่ใช้อธิบายการสื่อสารในเครือข่าย เผยแพร่โดยองค์กรใด?',a:'ISO',o:['IETF','IEEE','ISO','IEC'],e:'OSI Model เป็นมาตรฐาน ISO/IEC 7498 ซึ่ง ISO เป็นผู้ริเริ่ม'},
+{q:'อะแดปเตอร์ต้องผ่านมาตรฐานความปลอดภัย 62368-1 สำหรับอุปกรณ์ไอทีและเครื่องเสียง มาตรฐานนี้เป็นของใคร?',a:'IEC',o:['IETF','IEEE','ISO','IEC'],e:'IEC 62368-1 เป็นมาตรฐานความปลอดภัยของอุปกรณ์อิเล็กทรอนิกส์'},
+{q:'ข้อกำหนดความหมายของ HTTP ใน RFC 9110 จัดทำโดยองค์กรใด?',a:'IETF',o:['IETF','IEEE','ISO','IEC'],e:'มาตรฐาน HTTP พัฒนาโดย IETF'},
+{q:'สาย LAN จ่ายไฟให้กล้องวงจรปิดได้ด้วย PoE ตามมาตรฐาน 802.3af องค์กรใดกำหนด?',a:'IEEE',o:['IETF','IEEE','ISO','IEC'],e:'802.3 คือตระกูล Ethernet ของ IEEE'},
+{q:'โรงงานผลิตอุปกรณ์เครือข่ายต้องการใบรับรองระบบบริหารคุณภาพ 9001 เป็นมาตรฐานขององค์กรใด?',a:'ISO',o:['IETF','IEEE','ISO','IEC'],e:'ISO 9001 คือมาตรฐานระบบบริหารคุณภาพ'},
+{q:'มาตรฐาน 27001 ด้านความมั่นคงปลอดภัยสารสนเทศ เป็นผลงานร่วมของคู่ใด?',a:'ISO + IEC',o:['ISO + IEC','ISO + IEEE','IETF + IEC','IEEE + IETF'],e:'ชื่อเต็มคือ ISO/IEC 27001'}]},
+{t:'ปลดล็อกระบบ',ic:'🔐',ac:'#15803d',d:'ศึกบอส ตอบเร็ว โจมตีแรง'}];
+
+/* วาง URL ของ Web app จาก Apps Script ระหว่างเครื่องหมาย ' ' */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbymrl8NjlW6d7w_lIKNgSmXrhs6UJNF_8bTeZVcW29eMA_Oxm97dFzLWM6iQ4jxxs11/exec';
+let LAST=null;
+function send(){const el=document.getElementById('sv'),bt=document.getElementById('rs'),d=LAST;
+if(!SHEET_URL){el.textContent='ยังไม่ได้เชื่อม Google Sheet';return}
+el.textContent='กำลังบันทึกคะแนน...';bt.hidden=true;
+fetch(SHEET_URL,{method:'POST',body:JSON.stringify(d)}).then(r=>r.text()).then(t=>{if(t.trim()!=='ok')throw new Error(t.trim().startsWith('<')?'สคริปต์ตอบเป็นหน้า HTML (สิทธิ์ Deploy ไม่ใช่ Anyone หรือยังไม่ได้อนุญาต)':t.trim().slice(0,120));el.textContent='✅ บันทึกคะแนนลง Google Sheet แล้ว'}).catch(e=>{el.textContent='⚠️ บันทึกคะแนนไม่สำเร็จ: '+(e&&e.message?e.message:'');bt.hidden=false})}
+let S={},O={};
+const pts=()=>S.sc?S.sc.reduce((a,b)=>a+b,0):0;
+const score=()=>pts()+(S.live?S.p:0);
+function hud(){st.innerHTML=S.name?`<span class="pill">${esc(S.name)}</span><span class="pill">⭐ <b>${score()}</b></span>`:''}
+function view(h,ac='#0284c7'){clearInterval(S.tm);document.documentElement.style.setProperty('--ac',ac);app.innerHTML=h;app.firstElementChild.classList.add('in');window.scrollTo(0,0);hud()}
+
+function login(){S={};view(`<section class="card c"><div class="duo">${bot('happy',100)}${bug('evil',90)}</div>
+<h1>รหัสเครือข่ายที่หายไป</h1>
+<p class="sub">เจ้าบั๊กขโมยรหัสแล้วล็อกระบบเครือข่าย!<br>ช่วยน้องเน็ตตามหารหัสคืนใน 4 ด่าน</p>
+<div style="max-width:360px;margin:0 auto"><label for="nm">ชื่อผู้เล่น</label><input id="nm" maxlength="30" autocomplete="off"><label for="cl">ห้อง / เลขที่</label><input id="cl" maxlength="20" autocomplete="off"></div>
+<button class="btn" onclick="start()">🚀 เริ่มภารกิจ</button></section>`)}
+function start(){const n=document.getElementById('nm');if(!n.value.trim()){n.classList.add('err');n.focus();setTimeout(()=>n.classList.remove('err'),500);return}
+S={name:n.value.trim(),cls:document.getElementById('cl').value.trim(),sc:[0,0,0],dn:[false,false,false,false],t0:Date.now()};map()}
+
+function map(){S.live=false;const cur=S.dn.indexOf(false);
+view(`<section>${talk(bot('happy',70),'ทำครบแต่ละด่านก็ได้รหัสและไปต่อได้เลย ตอบถูกมากก็ได้คะแนนมาก สู้ ๆ!')}<div class="map">`+
+M.map((m,i)=>{const c=S.dn[i]?'dn':i===cur?'op':'lk';return `<button class="mn ${c}" style="--ac:${m.ac}" ${c==='op'?`onclick="go(${i})"`:'disabled'}><span class="ic">${c==='lk'?'🔒':S.dn[i]?'✅':m.ic}</span><span><h3>ด่าน ${i+1} ${m.t}</h3><small>${m.d}</small></span>${S.dn[i]?`<span class="cd">${m.code}</span>`:''}</button>`}).join('')+`</div></section>`)}
+function go(i){S.m=i;if(i===3)return fin();S.q=0;S.p=0;S.r=0;S.live=true;const m=M[i];
+view(`<section class="card c">${bug('evil',120)}<h2>ด่าน ${i+1}: ${m.t}</h2><p class="sub">“${m.say}”</p><button class="btn" onclick="next()">รับคำท้า</button></section>`,m.ac)}
+const next=()=>M[S.m].type==='mc'?mq():oq();
+const dots=(n,c)=>`<div class="prog">${Array.from({length:n},(_,i)=>`<i class="${i<c?'on':i===c?'cur':''}"></i>`).join('')}</div>`;
+const lastQ=()=>S.q+1>=M[S.m].q.length;
+const nxBtn=()=>`<div style="text-align:right"><button class="btn" onclick="nx()">${lastQ()?'รับรหัสด่านนี้':'ข้อต่อไป'} ▶</button></div>`;
+function react(ok){document.getElementById('talk').outerHTML=talk(bot(ok?'win':'sad',64),ok?'เยี่ยมมาก! เก่งสุด ๆ':'ไม่เป็นไร อ่านเฉลยแล้วลุยข้อต่อไปกัน');if(ok)party();hud()}
+
+function mq(){const m=M[S.m],q=m.q[S.q];S.o=sh(q.o);S.h=0;S.lock=0;
+view(`<section class="card">${dots(m.q.length,S.q)}<div class="tag">ด่าน ${S.m+1} ข้อ ${S.q+1}/${m.q.length} · ${m.pt} คะแนน</div>${talk(bot('think',64),'คิดให้ดีนะ เลือกได้ครั้งเดียว')}<p class="q">${q.q}</p>
+<div class="tm"><i id="tb"></i></div><p class="tag" id="ts">เหลือ 40 วินาที</p>
+<div class="opts">${S.o.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o}</button>`).join('')}</div>
+<div id="fb"></div><div class="row"><button class="btn ghost" id="hb" onclick="hintMc()">💡 ตัด 2 ตัวเลือก (−3)</button></div></section>`,m.ac);
+let left=40;S.tm=setInterval(()=>{left--;document.getElementById('ts').textContent=`เหลือ ${left} วินาที`;document.getElementById('tb').style.width=left*2.5+'%';if(left<=0)pick(-1)},1000)}
+function hintMc(){if(S.lock||S.h)return;S.h=1;const q=M[S.m].q[S.q];sh([...document.querySelectorAll('.opt')].filter((_,i)=>S.o[i]!==q.a)).slice(0,2).forEach(b=>b.classList.add('off'));document.getElementById('hb').disabled=true}
+function pick(i){if(S.lock)return;S.lock=1;clearInterval(S.tm);const m=M[S.m],q=m.q[S.q],ok=S.o[i]===q.a,bs=document.querySelectorAll('.opt');
+bs.forEach((b,j)=>{b.disabled=true;if(S.o[j]===q.a)b.classList.add('ok')});
+if(ok){S.r++;S.p+=m.pt-(S.h?3:0)}else if(i>=0)bs[i].classList.add('bad');
+document.getElementById('hb').disabled=true;react(ok);
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'g':'r'}"><b>${ok?'ถูกต้อง!':i<0?'หมดเวลา!':'ยังไม่ถูก'}</b> ${q.e}${nxBtn()}</div>`}
+function nx(){S.q++;S.q<M[S.m].q.length?next():endM()}
+
+function oq(){const Q=M[S.m].q[S.q],n=Q.c.length;Q.all=Q.c.concat(Q.x);O={order:sh([...Array(Q.all.length).keys()]),sl:Array(n).fill(null),lk:Array(n).fill(false),bad:[],t:0,h:0,done:0};
+if(O.order.every((v,i)=>v===i))O.order.reverse();drawO()}
+function drawO(){const m=M[S.m],q=m.q[S.q],pool=O.order.filter(id=>!O.sl.includes(id)),full=O.sl.every(v=>v!==null);
+view(`<section class="card">${dots(m.q.length,S.q)}<div class="tag">ด่าน ${S.m+1} ข้อ ${S.q+1}/${m.q.length} · แตะเพื่อวางหรือเอาออก · มีการ์ดหลอก 1 ใบ</div>${talk(bot('think',64),'เรียงถูกรอบแรกได้คะแนนเต็ม ติดจริง ๆ กดดูเฉลยแล้วไปต่อได้')}<p class="q">${q.s}</p>
+<div class="slots">${O.sl.map((id,i)=>`<div class="sl ${O.lk[i]?'ok':O.bad.includes(i)?'bad':''}"><span class="n">${i+1}</span>${id!==null?`<button class="cardx" onclick="tk(${i})">${q.all[id]}</button>`:''}</div>`).join('')}</div>
+<div class="pool">${pool.map(id=>`<button class="cardx" onclick="pl(${id})">${q.all[id]}</button>`).join('')}</div>
+<div id="fb"></div>${O.done?'':`<div class="row"><button class="btn ghost" onclick="hintO()" ${O.h?'disabled':''}>💡 คำใบ้ (−3)</button><button class="btn ghost" onclick="skip()">ดูเฉลย ⏭</button><button class="btn" onclick="chk()" ${full?'':'disabled'}>ตรวจคำตอบ</button></div>`}</section>`,m.ac)}
+function pl(id){O.bad=[];const i=O.sl.indexOf(null);if(i<0||O.done)return;O.sl[i]=id;drawO()}
+function tk(i){if(O.lk[i]||O.done)return;O.bad=[];O.sl[i]=null;drawO()}
+function hintO(){const i=O.lk.indexOf(false);if(i<0)return;O.sl=O.sl.map(v=>v===i?null:v);O.sl[i]=i;O.lk[i]=true;O.h=1;O.bad=[];drawO()}
+function reveal(ok,msg){O.done=1;O.bad=[];O.sl=O.sl.map((_,i)=>i);O.lk=O.lk.map(()=>true);drawO();react(ok);document.getElementById('fb').innerHTML=`<div class="fb ${ok?'g':'r'}"><b>${msg}</b>${nxBtn()}</div>`}
+function skip(){if(!O.done)reveal(false,'เฉลยคือลำดับด้านบน (ข้อนี้ไม่ได้คะแนน)')}
+function chk(){const w=[];O.sl.forEach((v,i)=>{if(v!==i)w.push(i)});
+if(!w.length){const first=O.t===0;if(first)S.r++;S.p+=Math.max(0,(first?10:5)-(O.h?3:0));return reveal(true,first?'เรียงถูกต้องทั้งชุด!':'เรียงถูกแล้ว (ได้ครึ่งคะแนน)')}
+O.t++;O.sl.forEach((v,i)=>{if(v===i)O.lk[i]=true});w.forEach(i=>O.sl[i]=null);O.bad=w;drawO();
+document.getElementById('fb').innerHTML=`<div class="fb r">ยังไม่ถูก ${w.length} ช่อง (สีแดง) ลองจัดใหม่ หรือกดดูเฉลย</div>`}
+
+function endM(){const m=M[S.m];S.sc[S.m]=S.p;S.dn[S.m]=true;S.live=false;party();
+view(`<section class="card c"><div class="duo">${bot('win',100)}${bug('cry',80)}</div><h2>จบด่าน ${S.m+1} แล้ว!</h2>
+<p class="sub">ตอบถูก ${S.r}/${m.q.length} ข้อ ได้ ${S.p}/${m.q.length*m.pt} คะแนน</p>
+<div class="code">${[...m.code].map((c,i)=>`<span style="animation-delay:${.15*i+.2}s">${c}</span>`).join('')}</div><p class="tag">สะสมรหัสครบ 3 ด่าน เพื่อท้าสู้กับเจ้าบั๊ก</p>
+<button class="btn" onclick="map()">ไปด่านต่อไป ▶</button></section>`,m.ac)}
+
+/* ศึกบอส: ตัวเลือกแรกคือคำตอบที่ถูก */
+const BQ=[['ใครแจก IP Address ให้อุปกรณ์?','DHCP','DNS','FTP','HTTP'],['ใครแปลงชื่อเว็บเป็น IP Address?','DNS','DHCP','HTTPS','FTP'],['เว็บที่เข้ารหัสข้อมูลใช้อะไร?','HTTPS','HTTP','FTP','DHCP'],['อัปโหลดและลบไฟล์บนเซิร์ฟเวอร์ใช้อะไร?','FTP','DNS','DHCP','HTTP'],['ใครกำหนดมาตรฐาน Wi-Fi?','IEEE','IETF','ISO','IEC'],['เอกสาร RFC เป็นของใคร?','IETF','IEEE','IEC','ISO'],['แบบจำลอง OSI เผยแพร่โดยใคร?','ISO','IETF','IEEE','IEC'],['พอร์ตมาตรฐานของ HTTPS คือ?','443','80','21','53'],['ได้ IP 169.254.x.x แปลว่าติดต่อใครไม่ได้?','DHCP','DNS','FTP','HTTPS'],['ขั้นแรกที่ DHCP ใช้ขอ IP คือ?','Discover','Offer','Request','Acknowledge']];
+let B={};
+function fin(){view(`<section class="card c">${bug('evil',130)}<h2>ศึกตัดสิน: ปราบเจ้าบั๊ก</h2><p class="sub">ตอบถูกคือยิงโจมตี ตอบผิดหรือช้าจะโดนสวนกลับ<br>ถูกติดกัน 3 ข้อได้ท่าไม้ตาย และระวังตอนบอสโกรธ!<br><b>ต้องชนะจึงจะผ่าน หัวใจที่เหลือเป็นคะแนนช่วย ดวงละ 4 คะแนน<br>ถ้าหัวใจหมด ต้องกลับไปหน้าด่านแล้วสู้ใหม่</b></p><button class="btn" onclick="arm()">เข้าสู่การต่อสู้</button></section>`,M[3].ac)}
+function arm(){clearInterval(S.tm);B={hp:100,me:5,combo:0,q:[],msg:'เริ่มโจมตีได้!',fx:''};ask()}
+const rage=()=>B.hp<=40;
+function ask(){if(!B.q.length)B.q=sh(BQ);B.cur=B.q.pop();B.o=sh(B.cur.slice(1));B.lock=0;B.left=rage()?15:20;drawB();
+S.tm=setInterval(()=>{B.left--;document.getElementById('clk').textContent=B.left;if(B.left<=0)hit(-1)},1000)}
+function drawB(){app.innerHTML=`<section class="card c ${rage()?'rage':''} ${B.fx}">
+<div class="hpb"><i style="width:${B.hp}%"></i></div><p class="tag">พลังเจ้าบั๊ก ${B.hp}%${rage()?' · 🔥 โกรธแล้ว! เวลาสั้นลง':''}</p>${bug(B.hp<=20?'cry':'evil',rage()?110:90)}
+<div class="hud"><span>${'❤️'.repeat(B.me)}${'🖤'.repeat(5-B.me)}</span><b id="clk">${B.left}</b><span>⚡${'●'.repeat(B.combo)}${'○'.repeat(3-B.combo)}</span></div>
+<p class="tag" role="status">${B.msg}</p><p class="q">${B.cur[0]}</p>
+<div class="opts keys">${B.o.map((o,i)=>`<button class="opt" onclick="hit(${i})">${o}</button>`).join('')}</div></section>`}
+function hit(i){if(B.lock)return;B.lock=1;clearInterval(S.tm);
+if(B.o[i]===B.cur[1]){B.combo++;const u=B.combo===3;B.hp=Math.max(0,B.hp-(u?40:20));if(u)B.combo=0;B.msg=u?'🌟 ท่าไม้ตาย! พลังบอสหาย 40%':'💥 โจมตีโดน! พลังบอสหาย 20%';B.fx=u?'ult':'';if(u)party()}
+else{B.me--;B.combo=0;B.msg=`${i<0?'ช้าไป!':'พลาด!'} โดนสวนกลับ คำตอบคือ ${B.cur[1]}`;B.fx='jolt'}
+drawB();document.querySelectorAll('.opt').forEach(b=>b.disabled=true);B.fx='';
+setTimeout(()=>{if(!B.hp){S.dn[3]=true;S.sc[3]=B.me*4;S.end=Date.now();result()}else if(!B.me)view(`<section class="card c">${bug('evil',130)}<h2>เจ้าบั๊กชนะรอบนี้</h2><p class="sub">พลังบอสเหลือ ${B.hp}% หัวใจหมดแล้ว กลับไปหน้าด่านแล้วเริ่มท้าบอสใหม่</p><button class="btn" onclick="map()">กลับหน้าด่าน</button></section>`,'#dc2626');else ask()},1200)}
+
+function result(){const tot=pts(),sec=Math.round((S.end-S.t0)/1000),tm=`${Math.floor(sec/60)} นาที ${sec%60} วินาที`;
+const max=M.slice(0,3).reduce((a,m)=>a+m.q.length*m.pt,0);const rk=tot>=max*.9?'👑 ผู้เชี่ยวชาญเครือข่าย':tot>=max*.7?'🛡️ วิศวกรกู้ระบบ':'🌱 เจ้าหน้าที่ฝึกหัด';let L=[];
+try{L=JSON.parse(localStorage.getItem('ner3-results')||'[]')}catch(e){}
+L.push({n:S.name,c:S.cls,s:tot,t:sec});L=L.slice(-50);try{localStorage.setItem('ner3-results',JSON.stringify(L))}catch(e){}
+const top=[...L].sort((a,b)=>b.s-a.s||a.t-b.t).slice(0,5);
+view(`<section class="card c"><div class="duo">${bot('win',120)}${bug('cry',80)}</div>
+<h1>กู้คืนระบบสำเร็จ!</h1><p class="sub">${esc(S.name)}${S.cls?` (${esc(S.cls)})`:''} · ${rk}</p>
+<div class="big">${tot}</div><p class="tag">จาก ${max+20} คะแนน (รวมคะแนนช่วย) · ใช้เวลา ${tm}</p>
+<table>${M.slice(0,3).map((m,i)=>`<tr><td>ด่าน ${i+1} ${m.t}</td><td style="text-align:right"><b>${S.sc[i]}</b> / ${m.q.length*m.pt}</td></tr>`).join('')}<tr><td>❤️ คะแนนช่วยจากศึกบอส</td><td style="text-align:right"><b>${S.sc[3]}</b> / 20</td></tr></table>
+<h3 style="margin-top:18px">🏆 อันดับในเครื่องนี้</h3>
+<table>${top.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td style="text-align:right">${r.s}</td></tr>`).join('')}</table>
+<p class="tag" id="sv" role="status"></p><button class="btn ghost" id="rs" onclick="send()" hidden>ส่งคะแนนอีกครั้ง</button><br><button class="btn" onclick="login()">เล่นใหม่</button></section>`,M[3].ac);party();
+LAST={id:S.t0+'-'+Math.random().toString(36).slice(2,8),name:S.name,cls:S.cls,s1:S.sc[0],s2:S.sc[1],s3:S.sc[2],bonus:S.sc[3],total:tot,sec};send()}
+login();
+</script>
+</body>
+</html>
